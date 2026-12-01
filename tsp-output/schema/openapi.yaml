@@ -2519,7 +2519,6 @@ components:
       type: object
       required:
         - tekstFraSaksbehandler
-        - brevmottakere
       properties:
         tekstFraSaksbehandler:
           type: string

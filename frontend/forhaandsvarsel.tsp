@@ -73,7 +73,7 @@ model Uttalelsesfrist {
 
 model SendForhaandsvarsel {
     tekstFraSaksbehandler: string;
-    brevmottakere: BrevmottakereForDistribusjon;
+    brevmottakere?: BrevmottakereForDistribusjon;
 }
 
 model Unntak {
