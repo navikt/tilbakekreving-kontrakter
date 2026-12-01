@@ -67,9 +67,10 @@ interface BehandlingApi {
 
   @post
   @route("/foreslå-vedtak")
-  foreslaaVedtak(@path @format("uuid") behandlingId: string):
-    | SuccessResponse<void>
-    | ErrorResponse;
+  foreslaaVedtak(
+    @path @format("uuid") behandlingId: string,
+    @body foreslåVedtak?: ForeslaVedtak,
+  ): SuccessResponse<void> | ErrorResponse;
 
   @get
   @route("/behandlingslogg")

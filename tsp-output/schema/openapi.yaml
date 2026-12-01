@@ -164,6 +164,12 @@ paths:
                 $ref: '#/components/schemas/Error'
       tags:
         - behandling
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForeslaVedtak'
   /api/v1/behandling/{behandlingId}/forhåndsvarsel:
     get:
       operationId: Behandling_forhandsvarsel
@@ -1338,6 +1344,16 @@ components:
           anyOf:
             - $ref: '#/components/schemas/Tilleggsmottaker'
             - type: 'null'
+    BrevmottakereForDistribusjon:
+      type: object
+      required:
+        - sendTilMottaker
+        - sendTilTilleggsmottaker
+      properties:
+        sendTilMottaker:
+          type: boolean
+        sendTilTilleggsmottaker:
+          type: boolean
     Brukeruttalelse:
       type: object
       required:
@@ -1653,6 +1669,11 @@ components:
           type: string
       x-kotlin-implements:
         - TilbakekrevingRevurderingsarsakDto
+    ForeslaVedtak:
+      type: object
+      properties:
+        brevmottakere:
+          $ref: '#/components/schemas/BrevmottakereForDistribusjon'
     ForhaandsvarselErSendt:
       type: object
       required:
@@ -2498,9 +2519,12 @@ components:
       type: object
       required:
         - tekstFraSaksbehandler
+        - brevmottakere
       properties:
         tekstFraSaksbehandler:
           type: string
+        brevmottakere:
+          $ref: '#/components/schemas/BrevmottakereForDistribusjon'
     Signatur:
       type: object
       required:

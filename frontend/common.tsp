@@ -75,3 +75,8 @@ enum ArsakTilTilbakeforing {
     TilbakemeldingFraSaksbehandler,
     Revurdering,
 }
+
+model BrevmottakereForDistribusjon {
+    sendTilMottaker: boolean;
+    sendTilTilleggsmottaker: boolean;
+}

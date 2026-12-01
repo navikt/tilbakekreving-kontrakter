@@ -11,6 +11,10 @@ interface VedtaksbrevApi {
     lagSvgVedtaksbrev(@body body: VedtaksbrevData): bytes;
 }
 
+model ForeslaVedtak {
+    brevmottakere?: BrevmottakereForDistribusjon;
+}
+
 model VedtaksbrevRedigerbareData {
     hovedavsnitt: Hovedavsnitt;
     avsnitt: Avsnitt[] | null;
@@ -86,8 +90,6 @@ model RentekstElement {
     @maxLength(3000)
     tekst: string;
 }
-
-
 
 @TypeSpec.OpenAPI.extension(
     "x-kotlin-implements",
