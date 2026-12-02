@@ -370,47 +370,6 @@ paths:
                 $ref: '#/components/schemas/Error'
       tags:
         - behandling
-  /api/v1/behandling/{behandlingId}/journalpost/{journalpostId}/dokument/{dokumentInfoId}:
-    get:
-      operationId: Behandling_hentDokument
-      parameters:
-        - name: behandlingId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: journalpostId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: dokumentInfoId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/octet-stream:
-              schema:
-                contentMediaType: application/octet-stream
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-      tags:
-        - behandling
   /api/v1/behandling/{behandlingId}/kravgrunnlag/benytt-nyeste:
     put:
       operationId: Behandling_benyttNyesteKravgrunnlag
@@ -1713,19 +1672,11 @@ components:
           type: string
       x-kotlin-implements:
         - TilbakekrevingRevurderingsarsakDto
-    ForeldetPeriode:
+    ForeslaVedtak:
       type: object
-      required:
-        - periode
-        - feilutbetaltBeløp
       properties:
-        periode:
-          $ref: '#/components/schemas/Periode'
-          readOnly: true
-        feilutbetaltBeløp:
-          type: integer
-          format: uint32
-          readOnly: true
+        brevmottakere:
+          $ref: '#/components/schemas/BrevmottakereForDistribusjon'
     ForhaandsvarselErSendt:
       type: object
       required:
@@ -3020,7 +2971,6 @@ components:
         - momenterSærligeGrunner
         - momenterReduksjonGodTro
         - erUnder4xRettsgebyr
-        - foreldetPeriode
       properties:
         tilbakeført:
           $ref: '#/components/schemas/ArsakTilTilbakeforing'
@@ -3045,10 +2995,6 @@ components:
         erUnder4xRettsgebyr:
           type: boolean
           readOnly: true
-        foreldetPeriode:
-          anyOf:
-            - $ref: '#/components/schemas/ForeldetPeriode'
-            - type: 'null'
     Vilkaarsperiode:
       type: object
       required:
@@ -3110,6 +3056,10 @@ components:
           $ref: '#/components/schemas/VilkaarsvurderingValg'
         tilbakeført:
           $ref: '#/components/schemas/ArsakTilTilbakeforing'
+    VilkaarsvurderingForeldet:
+      type: object
+      x-kotlin-implements:
+        - VilkaarsvurderingValgDto
     VilkaarsvurderingIkkeVurdert:
       type: object
       x-kotlin-implements:
@@ -3121,6 +3071,7 @@ components:
         - $ref: '#/components/schemas/ForaarsaketAvMottaker'
         - $ref: '#/components/schemas/ForstoEllerBurdeForstaatt'
         - $ref: '#/components/schemas/VilkaarsvurderingIkkeVurdert'
+        - $ref: '#/components/schemas/VilkaarsvurderingForeldet'
       discriminator:
         propertyName: vurdering
         mapping:
@@ -3128,6 +3079,7 @@ components:
           forårsaket_av_mottaker: '#/components/schemas/ForaarsaketAvMottaker'
           forsto_eller_burde_forstått: '#/components/schemas/ForstoEllerBurdeForstaatt'
           ikke_vurdert: '#/components/schemas/VilkaarsvurderingIkkeVurdert'
+          foreldet: '#/components/schemas/VilkaarsvurderingForeldet'
     Vurdering:
       type: object
       required:
