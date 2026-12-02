@@ -194,4 +194,5 @@ model Behandling {
 model Error {
   tittel: string;
   melding: string;
+  traceId: string;
 }

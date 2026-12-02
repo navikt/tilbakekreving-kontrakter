@@ -1461,10 +1461,13 @@ components:
       required:
         - tittel
         - melding
+        - traceId
       properties:
         tittel:
           type: string
         melding:
+          type: string
+        traceId:
           type: string
     EtterKlage:
       type: object
