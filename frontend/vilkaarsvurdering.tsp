@@ -29,17 +29,8 @@ model Vilkaar is SaksbehandlingSteg {
 
     @visibility(Lifecycle.Read)
     erUnder4xRettsgebyr: boolean;
-
-    foreldetPeriode: ForeldetPeriode | null;
 }
 
-model ForeldetPeriode {
-    @visibility(Lifecycle.Read)
-    periode: Periode;
-
-    @visibility(Lifecycle.Read)
-    feilutbetaltBeløp: uint32;
-}
 model Vilkaarsperiode {
     @visibility(Lifecycle.Read)
     feilutbetaltBeløp: uint32;
@@ -247,3 +238,11 @@ model BurdeForstaatt {
     #["VilkaarsvurderingValgDto"]
 )
 model VilkaarsvurderingIkkeVurdert {}
+
+@TypeSpec.OpenAPI.extension(
+    "x-kotlin-implements",
+    #["VilkaarsvurderingValgDto"]
+)
+model VilkaarsvurderingForeldet {}
+
+
