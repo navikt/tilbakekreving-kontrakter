@@ -1042,7 +1042,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HovedmottakerAddresse'
+                $ref: '#/components/schemas/HovedmottakerAdresse'
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -1062,7 +1062,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HovedmottakerAddresse'
+              $ref: '#/components/schemas/HovedmottakerAdresse'
   /api/v1/tilbakekreving/{tilbakekrevingId}/brevmottakere/{brevmottakerId}:
     put:
       operationId: Brevmottaker_endreTilleggsmottaker
@@ -1339,7 +1339,7 @@ components:
         - tilleggsmottaker
       properties:
         hovedmottaker:
-          $ref: '#/components/schemas/HovedmottakerAddresse'
+          $ref: '#/components/schemas/HovedmottakerAdresse'
         tilleggsmottaker:
           anyOf:
             - $ref: '#/components/schemas/Tilleggsmottaker'
@@ -1796,7 +1796,7 @@ components:
     FregAdresse:
       type: object
       x-kotlin-implements:
-        - HovedmottakerAddresseDto
+        - HovedmottakerAdresseDto
     Fritekst:
       type: string
       minLength: 3
@@ -1957,14 +1957,14 @@ components:
           type: array
           items:
             type: string
-    HovedmottakerAddresse:
+    HovedmottakerAdresse:
       type: object
       oneOf:
         - $ref: '#/components/schemas/FregAdresse'
         - $ref: '#/components/schemas/NorskAdresse'
         - $ref: '#/components/schemas/UtenlandskAdresse'
       discriminator:
-        propertyName: addressetype
+        propertyName: adressetype
         mapping:
           freg: '#/components/schemas/FregAdresse'
           norsk: '#/components/schemas/NorskAdresse'
@@ -2174,7 +2174,7 @@ components:
         postnummer:
           type: string
       x-kotlin-implements:
-        - HovedmottakerAddresseDto
+        - HovedmottakerAdresseDto
         - ManuellMottakerDto
     NyPeriode:
       type: object
@@ -2772,7 +2772,7 @@ components:
         adresse:
           type: string
       x-kotlin-implements:
-        - HovedmottakerAddresseDto
+        - HovedmottakerAdresseDto
         - ManuellMottakerDto
     UttalelseVurdering:
       type: object

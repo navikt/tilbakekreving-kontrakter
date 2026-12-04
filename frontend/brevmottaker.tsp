@@ -11,8 +11,8 @@ interface BrevmottakerApi {
     @route("/{tilbakekrevingId}/brevmottakere/mottaker")
     endreHovedmottaker(
         @path tilbakekrevingId: string,
-        @body brevmottaker: HovedmottakerAddresse,
-    ): SuccessResponse<HovedmottakerAddresse> | ErrorResponse;
+        @body brevmottaker: HovedmottakerAdresse,
+    ): SuccessResponse<HovedmottakerAdresse> | ErrorResponse;
 
     @post
     @route("/{tilbakekrevingId}/brevmottakere")
@@ -42,26 +42,23 @@ interface BrevmottakerApi {
 }
 
 model Brevmottakere {
-    hovedmottaker: HovedmottakerAddresse;
+    hovedmottaker: HovedmottakerAdresse;
     tilleggsmottaker: Tilleggsmottaker | null;
 }
 
-@discriminated(#{ discriminatorPropertyName: "addressetype", envelope: "none" })
-union HovedmottakerAddresse {
+@discriminated(#{ discriminatorPropertyName: "adressetype", envelope: "none" })
+union HovedmottakerAdresse {
     freg: FregAdresse,
     norsk: NorskAdresse,
     utenlandsk: UtenlandskAdresse,
 }
 
-@TypeSpec.OpenAPI.extension(
-    "x-kotlin-implements",
-    #["HovedmottakerAddresseDto"]
-)
+@TypeSpec.OpenAPI.extension("x-kotlin-implements", #["HovedmottakerAdresseDto"])
 model FregAdresse {}
 
 @TypeSpec.OpenAPI.extension(
     "x-kotlin-implements",
-    #["HovedmottakerAddresseDto", "ManuellMottakerDto"]
+    #["HovedmottakerAdresseDto", "ManuellMottakerDto"]
 )
 model NorskAdresse {
     gate: string;
@@ -70,7 +67,7 @@ model NorskAdresse {
 
 @TypeSpec.OpenAPI.extension(
     "x-kotlin-implements",
-    #["HovedmottakerAddresseDto", "ManuellMottakerDto"]
+    #["HovedmottakerAdresseDto", "ManuellMottakerDto"]
 )
 model UtenlandskAdresse {
     land: string;
