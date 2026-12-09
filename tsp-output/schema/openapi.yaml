@@ -3056,6 +3056,10 @@ components:
           $ref: '#/components/schemas/VilkaarsvurderingValg'
         tilbakeført:
           $ref: '#/components/schemas/ArsakTilTilbakeforing'
+    VilkaarsvurderingForeldet:
+      type: object
+      x-kotlin-implements:
+        - VilkaarsvurderingValgDto
     VilkaarsvurderingIkkeVurdert:
       type: object
       x-kotlin-implements:
@@ -3067,6 +3071,7 @@ components:
         - $ref: '#/components/schemas/ForaarsaketAvMottaker'
         - $ref: '#/components/schemas/ForstoEllerBurdeForstaatt'
         - $ref: '#/components/schemas/VilkaarsvurderingIkkeVurdert'
+        - $ref: '#/components/schemas/VilkaarsvurderingForeldet'
       discriminator:
         propertyName: vurdering
         mapping:
@@ -3074,6 +3079,7 @@ components:
           forårsaket_av_mottaker: '#/components/schemas/ForaarsaketAvMottaker'
           forsto_eller_burde_forstått: '#/components/schemas/ForstoEllerBurdeForstaatt'
           ikke_vurdert: '#/components/schemas/VilkaarsvurderingIkkeVurdert'
+          foreldet: '#/components/schemas/VilkaarsvurderingForeldet'
     Vurdering:
       type: object
       required:

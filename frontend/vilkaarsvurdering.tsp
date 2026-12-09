@@ -68,6 +68,7 @@ union VilkaarsvurderingValg {
     forårsaket_av_mottaker: ForaarsaketAvMottaker,
     forsto_eller_burde_forstått: ForstoEllerBurdeForstaatt,
     ikke_vurdert: VilkaarsvurderingIkkeVurdert,
+    foreldet: VilkaarsvurderingForeldet,
 }
 
 @TypeSpec.OpenAPI.extension(
@@ -238,3 +239,9 @@ model BurdeForstaatt {
     #["VilkaarsvurderingValgDto"]
 )
 model VilkaarsvurderingIkkeVurdert {}
+
+@TypeSpec.OpenAPI.extension(
+    "x-kotlin-implements",
+    #["VilkaarsvurderingValgDto"]
+)
+model VilkaarsvurderingForeldet {}
