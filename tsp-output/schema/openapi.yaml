@@ -201,6 +201,72 @@ paths:
                 $ref: '#/components/schemas/Error'
       tags:
         - behandling
+  /api/v1/behandling/{behandlingId}/forhåndsvarsel/brev:
+    put:
+      operationId: Behandling_oppdaterVarselbrev
+      parameters:
+        - name: behandlingId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VarselbrevRedigerbareData'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - behandling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VarselbrevRedigerbareDataUpdate'
+    get:
+      operationId: Behandling_hentVarselbrev
+      parameters:
+        - name: behandlingId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NyVarselbrevData'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - behandling
   /api/v1/behandling/{behandlingId}/forhåndsvarsel/send-varselbrev:
     post:
       operationId: Behandling_sendVarselbrev
@@ -2196,6 +2262,35 @@ components:
           format: uint32
       x-kotlin-implements:
         - KravgrunnlagForskjellDto
+    NyVarselbrevData:
+      type: object
+      required:
+        - avsnitt
+        - sistOppdatert
+        - brevGjelder
+        - signatur
+        - sendtDato
+        - saksnummer
+      properties:
+        avsnitt:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/Avsnitt'
+            - type: 'null'
+        sistOppdatert:
+          type: string
+          format: date-time
+          readOnly: true
+        brevGjelder:
+          $ref: '#/components/schemas/Brevmottaker'
+        signatur:
+          $ref: '#/components/schemas/Signatur'
+        sendtDato:
+          type: string
+          format: date
+        saksnummer:
+          type: string
     Oppdaget:
       type: object
       required:
@@ -2827,6 +2922,33 @@ components:
           format: date
         saksnummer:
           type: string
+    VarselbrevRedigerbareData:
+      type: object
+      required:
+        - avsnitt
+        - sistOppdatert
+      properties:
+        avsnitt:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/Avsnitt'
+            - type: 'null'
+        sistOppdatert:
+          type: string
+          format: date-time
+          readOnly: true
+    VarselbrevRedigerbareDataUpdate:
+      type: object
+      required:
+        - avsnitt
+      properties:
+        avsnitt:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/AvsnittUpdateItem'
+            - type: 'null'
     VarselbrevTekst:
       type: object
       required:
