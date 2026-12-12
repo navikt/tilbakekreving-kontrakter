@@ -12,6 +12,20 @@ interface VarselbrevApi {
 
 }
 
+model NyVarselbrevData {
+    ...VarselbrevRedigerbareData;
+    brevGjelder: Brevmottaker;
+    sendtDato: plainDate;
+    ytelse: Ytelse;
+    signatur: Signatur;
+
+    @visibility(Lifecycle.Create, Lifecycle.Read)
+    bunntekster: Standardtekst[];
+
+    @visibility(Lifecycle.Create, Lifecycle.Read)
+    saksnummer: string;
+}
+
 model VarselbrevData{
     hovedavsnitt: HovedavsnittVarselbrev;
     underavsnitt: Array<UnderavsnittElement>;
@@ -26,4 +40,12 @@ model HovedavsnittVarselbrev {
     @maxLength(300)
     tittel: string;
     innhold: Array<string>;
+}
+
+model VarselbrevRedigerbareData {
+    hovedavsnitt: Hovedavsnitt;
+    avsnitt: Avsnitt[] | null;
+
+    @visibility(Lifecycle.Read)
+    sistOppdatert: utcDateTime;
 }
