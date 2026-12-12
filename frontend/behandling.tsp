@@ -78,6 +78,20 @@ interface BehandlingApi {
     | SuccessResponse<Array<Logginnslag>>
     | ErrorResponse;
 
+  @put
+  @route("/forhåndsvarsel/brev")
+  @parameterVisibility(Lifecycle.Update)
+  oppdaterVarselbrev(
+    @path @format("uuid") behandlingId: string,
+    @body brevdata: VarselbrevRedigerbareData,
+  ): SuccessResponse<VarselbrevRedigerbareData> | ErrorResponse;
+
+  @get
+  @route("/forhåndsvarsel/brev")
+  hentVarselbrev(@path behandlingId: string):
+    | SuccessResponse<NyVarselbrevData>
+    | ErrorResponse;
+
   @get
   @route("/forhåndsvarsel")
   forhandsvarsel(@path @format("uuid") behandlingId: string):
