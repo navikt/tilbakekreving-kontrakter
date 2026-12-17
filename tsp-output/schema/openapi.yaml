@@ -1026,7 +1026,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Tilleggsmottaker'
+              $ref: '#/components/schemas/OpprettTilleggsmottaker'
   /api/v1/tilbakekreving/{tilbakekrevingId}/brevmottakere/mottaker:
     put:
       operationId: Brevmottaker_endreHovedmottaker
@@ -2247,6 +2247,14 @@ components:
           items:
             $ref: '#/components/schemas/RettsligGrunnlag'
           minItems: 1
+    OpprettFullmektig:
+      type: object
+      required:
+        - mottaker
+      properties:
+        mottaker:
+          $ref: '#/components/schemas/FullmektigMottaker'
+      description: The template for omitting properties.
     OpprettRevurderingResponse:
       type: object
       required:
@@ -2254,6 +2262,24 @@ components:
       properties:
         url:
           type: string
+    OpprettTilleggsmottaker:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/OpprettFullmektig'
+        - $ref: '#/components/schemas/OpprettVerge'
+      discriminator:
+        propertyName: tilleggsmottakerType
+        mapping:
+          fullmektig: '#/components/schemas/OpprettFullmektig'
+          verge: '#/components/schemas/OpprettVerge'
+    OpprettVerge:
+      type: object
+      required:
+        - mottaker
+      properties:
+        mottaker:
+          $ref: '#/components/schemas/VergeMottaker'
+      description: The template for omitting properties.
     Oppsummeringsdata:
       type: object
       required:

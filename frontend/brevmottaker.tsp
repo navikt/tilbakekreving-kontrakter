@@ -18,7 +18,7 @@ interface BrevmottakerApi {
     @route("/{tilbakekrevingId}/brevmottakere")
     leggTilTilleggsmottaker(
         @path tilbakekrevingId: string,
-        @body brevmottaker: Tilleggsmottaker,
+        @body brevmottaker: OpprettTilleggsmottaker,
     ): SuccessResponse<Tilleggsmottaker> | ErrorResponse;
 
     @put
@@ -82,6 +82,18 @@ union Tilleggsmottaker {
     fullmektig: Fullmektig,
     verge: Verge,
 }
+
+@discriminated(#{
+    discriminatorPropertyName: "tilleggsmottakerType",
+    envelope: "none",
+})
+union OpprettTilleggsmottaker {
+    fullmektig: OpprettFullmektig,
+    verge: OpprettVerge,
+}
+
+model OpprettFullmektig is OmitProperties<Fullmektig, "id">;
+model OpprettVerge is OmitProperties<Verge, "id">;
 
 @TypeSpec.OpenAPI.extension("x-kotlin-implements", #["TilleggsmottakerDto"])
 model Fullmektig {
